@@ -233,7 +233,7 @@
       margin-bottom: 16px;
     }
 
-    /* Estilo de Publicación / Devlog para Avances */
+    /* Estilo de Publicación / Devlog para Newsletter */
     .devlog-post {
       background-color: rgba(25, 25, 38, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -348,21 +348,6 @@
       font-size: 1rem;
     }
 
-    .project-own-page-link {
-      display: inline-block;
-      margin-top: 10px;
-      color: #a5c2f5;
-      font-weight: bold;
-      text-decoration: underline;
-      font-size: 0.98rem;
-      transition: opacity 0.2s, color 0.2s;
-    }
-
-    .project-own-page-link:hover {
-      color: #ffffff;
-      opacity: 0.85;
-    }
-
     .section-subtitle {
       font-size: 1.4rem;
       margin: 30px 0 20px 0;
@@ -374,6 +359,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Barra de navegación fija -->
@@ -384,7 +370,7 @@
     <nav>
       <button onclick="navigateTo('proyectos')">Proyectos</button>
       <button onclick="navigateTo('sobre-mi')">Sobre Mí</button>
-      <button onclick="navigateTo('avances')">Avances</button>
+      <button onclick="navigateTo('newsletter')">Newsletter</button>
       <button onclick="handleContactoClick()">Contacto</button>
       <button onclick="navigateTo('links')">Links</button>
     </nav>
@@ -405,20 +391,20 @@
       <div class="hub-links">
         <button onclick="navigateTo('proyectos')">PROYECTOS</button>
         <button onclick="navigateTo('sobre-mi')">SOBRE MI</button>
-        <button onclick="navigateTo('avances')">AVANCES</button>
+        <button onclick="navigateTo('newsletter')">NEWSLETTER</button>
         <button onclick="handleContactoClick()">CONTACTO</button>
         <button onclick="navigateTo('links')">LINKS</button>
       </div>
     </section>
 
-    <!-- SECCIÓN 0: AVANCES -->
-    <section id="sec-avances" class="section">
-      <h2 class="section-title">AVANCES</h2>
-      <img src="newsletter.png" alt="Icono Avances" class="section-img">
+    <!-- SECCIÓN 0: NEWSLETTER -->
+    <section id="sec-newsletter" class="section">
+      <h2 class="section-title">NEWSLETTER Y AVANCES</h2>
+      <img src="newsletter.png" alt="Icono Newsletter" class="section-img">
       
       <!-- Publicación del Devlog -->
       <div class="devlog-post">
-        <h3>Primer Devlog</h3>
+        <h3>Primer Devlog; porcentajes</h3>
         
         <div class="text-block" style="text-align: left; margin-bottom: 20px;">
           <p>¡Hola!</p>
@@ -557,13 +543,11 @@
       <div id="lo-que-queda" class="project-card">
         <h3>Lo Que Queda De Nosotros:</h3>
         <p>Un libro que narra la historia de Avi, un adolescente de 16 años que vive su vida normal en su país, Atheria. Un día, empieza a ver formas de colores que solo él mismo puede ver y/o oír.</p>
-        <a href="https://lo-que-queda-de-nosotros.netlify.app" target="_blank" class="project-own-page-link">Este proyecto tiene pagina propia!</a>
       </div>
 
       <div id="aero-friendz" class="project-card">
         <h3>Aero Friendz:</h3>
         <p>Una serie con protagonistas basados en objetos que, en realidad, son solo proyecciones de gente real. La historia sigue a Aove, un preadolescente que sufre de desamor, síndrome de paloma (migajero), y problemas en casa.</p>
-        <a href="https://aero-friendz.netlify.app" target="_blank" class="project-own-page-link">Este proyecto tiene pagina propia!</a>
       </div>
 
       <div id="pais-sin-costa" class="project-card">
@@ -574,7 +558,6 @@
       <div id="satan-greatest-fear" class="project-card">
         <h3>Satan's Greatest Fear:</h3>
         <p>Un videojuego que narra la vida de Beliel, un demonio que vive su vida siguiendo los planes de satán. En su mundo, el ateísmo creció a tal punto que Dios enfermó. Satán no le daba importancia (👀), Pero cuando eso pasó, decidió tomar cartas en el asunto. Tu objetivo es seguir su plan, mientras conoces más y más de la vida de tres chicos que viven en el alejado pueblo de San Sebastián que te tocó para estar.</p>
-        <a href="https://satan-greatest-fear.netlify.app" target="_blank" class="project-own-page-link">Este proyecto tiene pagina propia!</a>
       </div>
 
       <!-- Proyectos Colaborativos -->
@@ -582,7 +565,14 @@
 
       <div id="swwet-cyanide" class="project-card">
         <h3>Swwet Cyanide:</h3>
-        <p>Un comic de humor negro, sin sentido Pero con un significado profundo. Iván y devin, dos adolecentes hombres de secundaria, ambos son protagonistas del cómic, y pareja. Todo parece bien al principio, chistes, amor, y cosas cursis de parejas enamoradas, Pero, luego poco a poco, te vas a dar cuenta quien es realmente devin.</p>
+        <p>Un webcomic en colaboración con mi mejor amiga Gobblethecube. El comic muestra la vida de Iván y Devin, una pareja de chicos que viven su vida en la secundaria sin nada raro... seh.
+        
+        (Si, se escribe "Swwet", no "Sweet".)</p>
+      </div>
+
+      <div id="swwet-cyanide" class="project-card">
+        <h3>Michael's House:</h3>
+        <p>Una novela vidual que nareq la vida de dos hermanos adolescentes (michael y gather), los cuales se enfrentan a problemas psicologicos... pero no se apoyan entre si, inno que ellos se causan los problemas. la relacion entre elloz es de todo menos sana, y a lo largo del juego se nos muestra el poco amor de michael hacia gather.</p>
       </div>
 
       <div id="spooky-target" class="project-card">
@@ -614,10 +604,6 @@
         </p>
 
         <p style="margin-bottom: 12px; font-size: 1.1rem;">
-          X (Twitter): <a href="https://x.com/polinotium" target="_blank" class="social-handle">@polinotium</a>
-        </p>
-
-        <p style="margin-bottom: 12px; font-size: 1.1rem;">
           TikTok: <a href="https://www.tiktok.com/@polinotium?_r=1&_t=ZS-9BK6ESnJNHY" target="_blank" class="social-handle">@polinotium</a>
         </p>
 
@@ -629,7 +615,7 @@
 
   </main>
 
-  <script>
+    <script>
     let currentSection = 'hub';
 
     function navigateTo(sectionId) {
