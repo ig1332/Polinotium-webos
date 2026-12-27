@@ -291,6 +291,99 @@
       margin: 3px 0;
     }
 
+    /* Botones de la sección Información */
+    .info-buttons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 540px;
+      margin-top: 10px;
+    }
+
+    .info-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      background-color: rgba(25, 25, 38, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 16px 20px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.15rem;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+
+    .info-btn:hover {
+      transform: translateY(-2px);
+      border-color: #a5c2f5;
+      background-color: rgba(35, 35, 55, 0.8);
+      color: #a5c2f5;
+    }
+
+    .info-btn-icon {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* Cartel / Modal a pantalla completa */
+    .fullscreen-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #0b0b12;
+      z-index: 3000;
+      overflow-y: auto;
+      padding: 50px 20px 80px 20px;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .fullscreen-modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .modal-close-btn {
+      margin-top: 30px;
+      background-color: rgba(25, 25, 38, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background-color: #a5c2f5;
+      color: #0b0b12;
+      border-color: #a5c2f5;
+    }
+
     /* Links e Instagrams cliqueables */
     .clickable-email, .social-handle {
       cursor: pointer;
@@ -374,6 +467,8 @@
     }
   </style>
 </head>
+
+
 <body>
 
   <!-- Barra de navegación fija -->
@@ -385,6 +480,7 @@
       <button onclick="navigateTo('proyectos')">Proyectos</button>
       <button onclick="navigateTo('sobre-mi')">Sobre Mí</button>
       <button onclick="navigateTo('avances')">Avances</button>
+      <button onclick="navigateTo('informacion')">Información</button>
       <button onclick="handleContactoClick()">Contacto</button>
       <button onclick="navigateTo('links')">Links</button>
     </nav>
@@ -406,6 +502,7 @@
         <button onclick="navigateTo('proyectos')">PROYECTOS</button>
         <button onclick="navigateTo('sobre-mi')">SOBRE MI</button>
         <button onclick="navigateTo('avances')">AVANCES</button>
+        <button onclick="navigateTo('informacion')">INFORMACIÓN</button>
         <button onclick="handleContactoClick()">CONTACTO</button>
         <button onclick="navigateTo('links')">LINKS</button>
       </div>
@@ -585,7 +682,7 @@
         <p> | En colaboración con GobbleTheCube | Un comic de humor negro, sin sentido Pero con un significado profundo. Iván y devin, dos adolecentes hombres de secundaria, ambos son protagonistas del cómic, y pareja. Todo parece bien al principio, chistes, amor, y cosas cursis de parejas enamoradas, Pero, luego poco a poco, te vas a dar cuenta quien es realmente devin. (si, se escribe "Swwet", no "Sweet") </p>
       </div>
 
-<div id="Michaels_house" class="project-card">
+      <div id="Michaels_house" class="project-card">
         <h3>Michael's House:</h3>
         <p> | En colaboración con GobbleTheCube | Una novela visual que narra la vida de dos hermanos adolescentes (michael y gather), los cuales se enfrentan a problemas psicologicos. pero no se apoyan entre si, si no que ellos se causan los problemas. la relacion entre ellos es de todo menos sana, y a lo largo del juego, se nos muestra el poco amor de michael hacia gather.</p>
       </div>
@@ -599,9 +696,27 @@
       <h3 class="section-subtitle">¿Y qué pasará cuando todo termine?</h3>
       
       <div id="polinotium" class="project-card">
-   <h3>Los Misioneros Del Día Del No:</h3>
+        <h3>Los Misioneros Del Día Del No:</h3>
         <p>El nombre que quiero tener cuando haga música.. después de todo.
         No sé si esto sería una banda o un proyecto sola.. pero esto pasará. Es lo único seguro.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN NUEVA: INFORMACIÓN -->
+    <section id="sec-informacion" class="section">
+      <h2 class="section-title">INFORMACIÓN</h2>
+      <!-- Cambiá "informacion.png" por el nombre de tu imagen -->
+      <img src="informacion.png" alt="Ilustración Información" class="section-img">
+
+      <div class="info-buttons-list">
+        <!-- Botón 1: Filosofía respecto a la IA -->
+        <button class="info-btn" onclick="openInfoModal('modal-ia')">
+          <!-- Cambiá "ia-icono.png" por el nombre de tu imagen/ícono -->
+          <img src="ia-icono.png" alt="Ícono IA" class="info-btn-icon">
+          <span>Filosofía respecto a la IA</span>
+        </button>
+
+        <!-- Cuando quieras agregar más botones en el futuro, podés copiar el bloque de arriba acá -->
       </div>
     </section>
 
@@ -648,6 +763,30 @@
 
   </main>
 
+  <!-- CARTEL A PANTALLA COMPLETA: Filosofía respecto a la IA -->
+  <div id="modal-ia" class="fullscreen-modal">
+    <div class="modal-content">
+      <!-- Misma imagen que el ícono del botón -->
+      <img src="ia-icono.png" alt="Ícono IA" class="section-img">
+      <h2 class="section-title">FILOSOFÍA RESPECTO A LA IA</h2>
+      
+      <div class="text-block" style="text-align: left;">
+        <p> Hay en Polinotium una filosofía respecto a la IA sobre como yo creo que hay que usarla. no es la verdad absoluta, es como yo creo que es mejor su uso. </p>
+
+        <p> No soy completamente "anti-IA". Creo que la gente la usa incorrectamente, Pero si hay algo importante que aclarar, y es algo en lo que creo que todos deberíamos estar de acuerdo; si lo hace la IA, no lo hiciste vos. No mereces crédito por eso. quisá si un poco si tú tuviste la idea, Pero solo por eso. no la desarrollaste ni la llevaste a cabo vos. </p>
+
+        <p> No apoyo su uso en generar imágenes o videos, excepto si se trata de humor. tampoco al generar imágenes o situaciones falsas de gente que no autorizó su creación. <p>
+
+        <p> Al hablar de humor, ahí si veo correcta la IA, puesto que no son cosas para tomar en serio, igual que como veo bien el humor negro que incluye, por ejemplo, muchos tipos de discriminación, aunque yo en realidad no discrimino a nadie.</p>
+
+        <p> Volviendo a la IA, las cosas que se generan con esta misma son revisadas múltiples veces. esta tecnología ha servido principalmente como fuente de información y traducciones a inglés, las cuales son revisadas por mí que voy a clases particulares desde 2023. (y sigo haciéndolo con IA ya que todavía cometo errores, no es perfecto aún, y no me gustaría tener errores). </p>
+
+      </div>
+
+      <button class="modal-close-btn" onclick="closeInfoModal('modal-ia')">Cerrar</button>
+    </div>
+  </div>
+
   <script>
     let currentSection = 'hub';
 
@@ -665,6 +804,32 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
+
+    function openInfoModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeInfoModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Permite cerrar cualquier cartel abierto apretando Escape
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.fullscreen-modal.active').forEach(modal => {
+          modal.classList.remove('active');
+        });
+        document.body.style.overflow = '';
+      }
+    });
 
     function handleContactoClick() {
       if (currentSection === 'contacto') {
