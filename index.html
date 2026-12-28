@@ -83,7 +83,7 @@
       bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 2000;
+      z-index: 4000;
       pointer-events: none;
       display: flex;
       flex-direction: column;
@@ -91,7 +91,6 @@
       gap: 10px;
     }
 
-    /* Cartel Rojo para avisos de navegación */
     .toast-red {
       background-color: rgba(200, 0, 0, 0.95);
       color: #ffffff;
@@ -104,7 +103,6 @@
       animation: fadeInOut 3.2s forwards;
     }
 
-    /* Cuadrado Negro para copia al portapapeles */
     .toast-black {
       background-color: #000000;
       color: #ffffff;
@@ -154,7 +152,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* HUB / Sección Principal */
+    /* HUB */
     .hub-logo {
       width: 220px;
       height: 220px;
@@ -219,7 +217,6 @@
       object-fit: contain;
     }
 
-    /* Textos y Párrafos */
     .text-block {
       line-height: 1.6;
       font-size: 1.05rem;
@@ -233,7 +230,7 @@
       margin-bottom: 16px;
     }
 
-    /* Estilo de Publicación / Devlog para Avances */
+    /* Devlog */
     .devlog-post {
       background-color: rgba(25, 25, 38, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -291,7 +288,7 @@
       margin: 3px 0;
     }
 
-    /* Botones de la sección Información */
+    /* Botones de Información */
     .info-buttons-list {
       display: flex;
       flex-direction: column;
@@ -344,10 +341,14 @@
       background-color: #0b0b12;
       z-index: 3000;
       overflow-y: auto;
-      padding: 50px 20px 80px 20px;
+      padding: 50px 20px 90px 20px;
       flex-direction: column;
       align-items: center;
       animation: fadeIn 0.3s ease;
+    }
+
+    .fullscreen-modal.submodal {
+      z-index: 3200;
     }
 
     .fullscreen-modal.active {
@@ -361,6 +362,79 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+    }
+
+    .modal-note {
+      color: #bbbbbb;
+      font-style: italic;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      max-width: 540px;
+    }
+
+    /* Acordeones FAQ */
+    .faq-list {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .faq-item {
+      background-color: rgba(25, 25, 38, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.03rem;
+      padding: 14px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .faq-question-btn:hover {
+      background-color: rgba(45, 45, 70, 0.65);
+      color: #a5c2f5;
+    }
+
+    .faq-question-btn::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: #8ab4f8;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-question-btn::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 15px 18px;
+      color: #dddddd;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
     }
 
     .modal-close-btn {
@@ -384,7 +458,7 @@
       border-color: #a5c2f5;
     }
 
-    /* Links e Instagrams cliqueables */
+    /* Links e Instagrams */
     .clickable-email, .social-handle {
       cursor: pointer;
       color: #ffffff;
@@ -468,8 +542,7 @@
   </style>
 </head>
 
-
-<body>
+  <body>
 
   <!-- Barra de navegación fija -->
   <header>
@@ -492,7 +565,7 @@
   <!-- Contenido principal -->
   <main>
 
-    <!-- SECCIÓN HUB (Pantalla al entrar) -->
+    <!-- SECCIÓN HUB -->
     <section id="sec-hub" class="section active">
       <img src="logo.png" alt="POLINOTIUM Logo Grande" class="hub-logo">
       <h1 class="hub-title">POLINOTIUM</h1>
@@ -513,7 +586,6 @@
       <h2 class="section-title">AVANCES</h2>
       <img src="newsletter.png" alt="Icono Avances" class="section-img">
       
-      <!-- Publicación del Devlog -->
       <div class="devlog-post">
         <h3>Primer Devlog</h3>
         
@@ -523,7 +595,6 @@
           <p>En este… simplemente voy a dar los porcentajes de cuánto va de completo cada proyecto.</p>
         </div>
 
-        <!-- Lo Que Queda De Nosotros -->
         <div class="devlog-project">
           <h4>Lo Que Queda De Nosotros</h4>
           <div class="devlog-percentage">50%</div>
@@ -543,7 +614,6 @@
           </ul>
         </div>
 
-        <!-- Aero Friendz -->
         <div class="devlog-project">
           <h4>Aero Friendz</h4>
           <div class="devlog-percentage">40%</div>
@@ -561,7 +631,6 @@
           </ul>
         </div>
 
-        <!-- País Sin Costa -->
         <div class="devlog-project">
           <h4>País Sin Costa</h4>
           <div class="devlog-percentage">28%</div>
@@ -580,7 +649,6 @@
           </ul>
         </div>
 
-        <!-- Satan's Greatest Fear -->
         <div class="devlog-project">
           <h4>Satan’s Greatest Fear</h4>
           <div class="devlog-percentage">1%</div>
@@ -600,7 +668,6 @@
           </ul>
         </div>
 
-        <!-- Demás proyectos -->
         <div class="devlog-project" style="margin-bottom: 5px;">
           <h4>Demás proyectos</h4>
           <p style="color: #dddddd; font-size: 0.98rem; margin-top: 8px; line-height: 1.5;">
@@ -616,7 +683,6 @@
             <strong>Los Misioneros Del Día Del No</strong>.. hasta ahora se lo pregunté a Pepe y a Bloxsamu y ambos están de acuerdo. Pero sigue siendo algo lejano.
           </p>
         </div>
-
       </div>
     </section>
 
@@ -650,7 +716,6 @@
         <p><em>¿Vieron mi logo ahí arriba en la cabecera? Tiene 5 astas, que simbolizan mis 5 proyectos principales.</em></p>
       </div>
 
-      <!-- Proyectos Principales -->
       <div id="lo-que-queda" class="project-card">
         <h3>Lo Que Queda De Nosotros:</h3>
         <p>Un libro que narra la historia de Avi, un adolescente de 16 años que vive su vida normal en su país, Atheria. Un día, empieza a ver formas de colores que solo él mismo puede ver y/o oír.</p>
@@ -674,7 +739,6 @@
         <a href="https://satan-greatest-fear.netlify.app" target="_blank" class="project-own-page-link">Este proyecto tiene pagina propia!</a>
       </div>
 
-      <!-- Proyectos Colaborativos -->
       <h3 class="section-subtitle">Proyectos Colaborativos:</h3>
 
       <div id="swwet-cyanide" class="project-card">
@@ -692,7 +756,6 @@
         <p> | En colaboración con Pepe | Un caótico juego de peleas basado en el universo de Deltarune, de Toby Fox. Alguien creó un mundo oscuro dentro de la Institución Carlos Gardel, el cual escapó y logró consumir a todo el establecimiento. Quienes pudieron escapar, fueron silenciados por algo más. Quienes no pudieron escapar, hoy son espectadores de los macabros juegos que se desarrollan dentro del mundo.</p>
       </div>
 
-      <!-- Proyectos Colaborativos -->
       <h3 class="section-subtitle">¿Y qué pasará cuando todo termine?</h3>
       
       <div id="polinotium" class="project-card">
@@ -701,22 +764,41 @@
         No sé si esto sería una banda o un proyecto sola.. pero esto pasará. Es lo único seguro.</p>
       </div>
     </section>
-
-    <!-- SECCIÓN NUEVA: INFORMACIÓN -->
+    <!-- SECCIÓN INFORMACIÓN -->
     <section id="sec-informacion" class="section">
       <h2 class="section-title">INFORMACIÓN</h2>
-      <!-- Cambiá "informacion.png" por el nombre de tu imagen -->
       <img src="informacion.png" alt="Ilustración Información" class="section-img">
 
       <div class="info-buttons-list">
-        <!-- Botón 1: Filosofía respecto a la IA -->
         <button class="info-btn" onclick="openInfoModal('modal-ia')">
-          <!-- Cambiá "ia-icono.png" por el nombre de tu imagen/ícono -->
           <img src="ia-icono.png" alt="Ícono IA" class="info-btn-icon">
           <span>Filosofía respecto a la IA</span>
         </button>
 
-        <!-- Cuando quieras agregar más botones en el futuro, podés copiar el bloque de arriba acá -->
+        <button class="info-btn" onclick="openInfoModal('modal-arte')">
+          <img src="arte-icono.png" alt="Ícono Filosofía artística" class="info-btn-icon">
+          <span>Filosofía artística</span>
+        </button>
+
+        <button class="info-btn" onclick="openInfoModal('modal-produccion')">
+          <img src="produccion-icono.png" alt="Ícono Producción" class="info-btn-icon">
+          <span>Producción</span>
+        </button>
+
+        <button class="info-btn" onclick="openInfoModal('modal-derechos')">
+          <img src="derechos-icono.png" alt="Ícono Derechos" class="info-btn-icon">
+          <span>Derechos, creditaje y auditoría</span>
+        </button>
+
+        <button class="info-btn" onclick="openInfoModal('modal-objetivo')">
+          <img src="objetivo-icono.png" alt="Ícono Objetivo" class="info-btn-icon">
+          <span>¿Qué queremos conseguir con POLINOTIUM?</span>
+        </button>
+
+        <button class="info-btn" onclick="openInfoModal('modal-faq')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>FAQ</span>
+        </button>
       </div>
     </section>
 
@@ -747,50 +829,389 @@
 
         <p>        .         </p>
         <p>        .         </p>
-
         
         <p style="font-size: 1.25rem; margin-bottom: 25px;">Redes sociales de colaboradores:</p>
 
         <p style="margin-bottom: 12px; font-size: 1.1rem;">
-        YouTube: <a href="https://youtube.com/@gobblethecube?si=n8pFOS_BVxKFvxxc" target="_blank" class="social-handle">GobbleTheCube</a>
+          YouTube: <a href="https://youtube.com/@gobblethecube?si=n8pFOS_BVxKFvxxc" target="_blank" class="social-handle">GobbleTheCube</a>
         </p>
 
         <p style="margin-bottom: 12px; font-size: 1.1rem;">
-        tiktok: <a href="https://www.tiktok.com/@lapapa0578?_r=1&_t=ZS-9C5rmYSC2QK" target="_blank" class="social-handle">Pepe</a>
+          tiktok: <a href="https://www.tiktok.com/@lapapa0578?_r=1&_t=ZS-9C5rmYSC2QK" target="_blank" class="social-handle">Pepe</a>
         </p>
       </div>
     </section>
 
   </main>
 
-  <!-- CARTEL A PANTALLA COMPLETA: Filosofía respecto a la IA -->
+  <!-- CARTEL 1: IA -->
   <div id="modal-ia" class="fullscreen-modal">
     <div class="modal-content">
-      <!-- Misma imagen que el ícono del botón -->
       <img src="ia-icono.png" alt="Ícono IA" class="section-img">
       <h2 class="section-title">FILOSOFÍA RESPECTO A LA IA</h2>
-      
       <div class="text-block" style="text-align: left;">
-        <p> Hay en Polinotium una filosofía respecto a la IA sobre como yo creo que hay que usarla. no es la verdad absoluta, es como yo creo que es mejor su uso. </p>
-
-        <p> No soy completamente "anti-IA". Creo que la gente la usa incorrectamente, Pero si hay algo importante que aclarar, y es algo en lo que creo que todos deberíamos estar de acuerdo; si lo hace la IA, no lo hiciste vos. No mereces crédito por eso. quisá si un poco si tú tuviste la idea, Pero solo por eso. no la desarrollaste ni la llevaste a cabo vos. </p>
-
-        <p> No apoyo su uso en generar imágenes o videos, excepto si se trata de humor. tampoco al generar imágenes o situaciones falsas de gente que no autorizó su creación. <p>
-
-        <p> Al hablar de humor, ahí si veo correcta la IA, puesto que no son cosas para tomar en serio, igual que como veo bien el humor negro que incluye, por ejemplo, muchos tipos de discriminación, aunque yo en realidad no discrimino a nadie.</p>
-
-        <p> Volviendo a la IA, las cosas que se generan con esta misma son revisadas múltiples veces. esta tecnología ha servido principalmente como fuente de información, programador, y traducciones a inglés, las cuales son revisadas por mí que voy a clases particulares desde 2023. (y sigo haciéndolo con IA ya que todavía cometo errores, no es perfecto aún, y no me gustaría tenerlos). </p>
-
-        <p>  dentro de cada proyecto, se aclarará más a fondo su uso. no quiero que haya la menor duda de esto. cualquier duda consultenme en la sección de "contacto" o "links" </p>
-
+        <p>Escribí acá tu filosofía respecto a la IA...</p>
+        <p>Podés agregar todos los párrafos que quieras.</p>
       </div>
-
-      <button class="modal-close-btn" onclick="closeInfoModal('modal-ia')">Cerrar</button>
+      <button class="modal-close-btn" onclick="closeCurrentModal()">Cerrar</button>
     </div>
   </div>
 
+  <!-- CARTEL 2: FILOSOFÍA ARTÍSTICA -->
+  <div id="modal-arte" class="fullscreen-modal">
+    <div class="modal-content">
+      <img src="arte-icono.png" alt="Ícono Filosofía artística" class="section-img">
+      <h2 class="section-title">FILOSOFÍA ARTÍSTICA</h2>
+      <div class="text-block" style="text-align: left;">
+        <p>Me parece especialmente importante hablar de lo que considero arte, teniendo en cuenta lo que POLINOTIUM es.</p>
+        <p>El arte es, por su definición literal, la actividad humana de crear obras con intención estética, expresiva o intelectual, interpretando lo real o lo imaginado, mediante recursos plásticos, lingüísticos, sonoros o corporales. Y creo que eso describe bastante bien a POLINOTIUM.</p>
+        <p>no creo que el arte necesite obligatoriamente tener otro significado profundo; puede ser lo que es y ya está. No tener metáforas. En mi caso, sinceramente me gustan mucho las cosas bien rebuscadas, Pero es gusto personal.</p>
+        <p>tampoco creo que necesites de un certificado para crear arte, osea, no terminé ni siquiera la secundaria.</p>
+        <p>lo que si, necesitas que un artista quiera hacer arte para considerar su trabajo. Si lo hizo por obligación o dinero.. pierde mérito. O sea… Si, es lindo… Pero… lo hiciste por dinero. Eso si; que GANE dinero no me parece mal. El HACERLO POR DINERO está mal.</p>
+        <p>La primera pregunta que me hicieron al escuchar de este proyecto fue “¿Por qué tantos formatos distintos?” Y respondí que era por que todos ellos me gustaban. Siento que no puedo quedarme en uno solo.</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeCurrentModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- CARTEL 3: PRODUCCIÓN -->
+  <div id="modal-produccion" class="fullscreen-modal">
+    <div class="modal-content">
+      <img src="produccion-icono.png" alt="Ícono Producción" class="section-img">
+      <h2 class="section-title">PRODUCCIÓN</h2>
+      <div class="text-block" style="text-align: left;">
+        <p>seguramente venga a la cabeza la pregunta sobre los programas. Y yo vengo a responderla.</p>
+        <p>Quiero avisar de antemano (por que ya sé los que se viene) que esto no es publicidad. Simplemente es lo que uso y me gusta compartirlo. Todos programas gratis (o con alternativas gratis) ya que si, yo estoy igual de rota que vos. Si alguno deja de ser gratis lo cambiamos y aviso también.</p>
+        <p>Para hacer videojuegos, GameMaker. Siempre lo he usado. Para dibujar uso IbisPaint (recomendado por la grande de mi prima). Para escribir cualquier cosa (como Lo Que Queda De Nosotros o el guión de Aero Friendz) uso Documentos de Google por su portabilidad, aunque también banco Word de Office (de pago) o WordCraft de ArtCraft. Y para la música, Bandlab y FL 10 de manera completamente legal 👀. Aunque cualquier programa sirve mientras cumpla con el propósito que le das.</p>
+        <p>llegando con las ideas, que necesitas antes de pensar en programas, la totalidad de los personajes de POLINOTIUM y sus universos nacieron de una idea deformandose hasta que no queda nada de lo que alguna vez fué. Esto pasa por que tras definir una línea vas sumando y cambiando cosas por que se te ocurren o te parecen mejor de “X” manera. Las mejores ideas vienen en los momentos menos oportunos. Así salieron todas mis historias. Lo digo en serio. Nadie ha conseguido una obra quemándose la cabeza en un escritorio pensando “NECESITO UNA HISTORIAAAAA”. No.</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeCurrentModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- CARTEL 4: DERECHOS -->
+  <div id="modal-derechos" class="fullscreen-modal">
+    <div class="modal-content">
+      <img src="derechos-icono.png" alt="Ícono Derechos" class="section-img">
+      <h2 class="section-title">DERECHOS, CREDITAJE Y AUDITORÍA</h2>
+      <div class="text-block" style="text-align: left;">
+        <p>aviso se trata de una política de uso y atribución, no de una licencia legal formal. ¿Okay?</p>
+        <p>Pueden (y amaría) que hablaran de nuestras historias y hacer cualquier cosa que quieras, What Ifs, videos animados, o solo hablar de ellas, mientras no digas que las historias te pertenecen. Puedes ganar dinero con ello. Y siéntete libre de cambiar lo que quieras de ellas. ¿Queres hacer que Aove sea un hombre musculoso? Hacelo.</p>
+        <p>Pueden usar el logo como quieran, mientras denuevo, no digan que te pertenece ni que lo diseñaste.</p>
+        <p>hasta ahora no usamos recursos de terceros, pero si lo llegamos a usar, esto se actualizará.</p>
+        <p>Sobre la inspiración de otras obras, es obvio que se pueden inspirar y/o agarrar cosas de los universos (dando creditaje por lo menos de POLINOTIUM). Y respecto a nosotros, respetamos las mismas normas para otras inspiraciones, como ocurre con Spooky Target por ejemplo.</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeCurrentModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- CARTEL 5: ¿QUÉ QUEREMOS CONSEGUIR? -->
+  <div id="modal-objetivo" class="fullscreen-modal">
+    <div class="modal-content">
+      <img src="objetivo-icono.png" alt="Ícono Objetivo" class="section-img">
+      <h2 class="section-title">¿QUÉ QUEREMOS CONSEGUIR CON POLINOTIUM?</h2>
+      <div class="text-block" style="text-align: left;">
+        <p>Esta sección seguramente sea especialmente corta. Pero me parece necesaria.</p>
+        <p>hasta hace… eh.. 30 segundos no me había planteado lo que quería con esto, es decir, era mejor unificar estos proyectos para poder promocionarlos más fácilmente, y creo que podría decir que es eso. Poder facilitar (no solo a mi, si no a mis colaboradores también) tener proyectos y historias, y a su vez una fanbase que quiera más. Ambas cosas parecen venir juntas si no sabes, Pero al iniciar te das cuenta de todo.</p>
+        <p>En resumen, POLINOTIUM no busca limitar la producción artística a una disciplina, sino proporcionar un espacio donde distintos proyectos puedan convivir, desarrollarse y encontrar su propio público.</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeCurrentModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- CARTEL 6: FAQ (MENÚ DE CATEGORÍAS) -->
+  <div id="modal-faq" class="fullscreen-modal">
+    <div class="modal-content">
+      <img src="faq-icono.png" alt="Ícono FAQ" class="section-img">
+      <h2 class="section-title">FAQ — POLINOTIUM</h2>
+
+      <div class="info-buttons-list">
+        <button class="info-btn" onclick="openInfoModal('faq-1')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>1. Sobre POLINOTIUM</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-2')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>2. Sobre los proyectos</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-3')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>3. Lo Que Queda De Nosotros</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-4')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>4. Aero Friendz</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-5')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>5. País Sin Costa</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-6')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>6. Satan's Greatest Fear</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-7')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>7. Proyectos colaborativos</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-swwet')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>Sobre Swwet Cyanide</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-michaels')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>Sobre Michael's House</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-spooky')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>Sobre Spooky Target</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-8')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>8. Comunidad y participación</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-9')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>9. Publicación y distribución</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-10')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>10. Contenido de las obras</span>
+        </button>
+        <button class="info-btn" onclick="openInfoModal('faq-11')">
+          <img src="faq-icono.png" alt="Ícono FAQ" class="info-btn-icon">
+          <span>11. Futuro de POLINOTIUM</span>
+        </button>
+      </div>
+
+      <button class="modal-close-btn" onclick="closeCurrentModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- SUBCARTELES FAQ (se llenan automáticamente con JS desde FAQ_DATA) -->
+  <div id="faq-1" class="fullscreen-modal submodal"></div>
+  <div id="faq-2" class="fullscreen-modal submodal"></div>
+  <div id="faq-3" class="fullscreen-modal submodal"></div>
+  <div id="faq-4" class="fullscreen-modal submodal"></div>
+  <div id="faq-5" class="fullscreen-modal submodal"></div>
+  <div id="faq-6" class="fullscreen-modal submodal"></div>
+  <div id="faq-7" class="fullscreen-modal submodal"></div>
+  <div id="faq-swwet" class="fullscreen-modal submodal"></div>
+  <div id="faq-michaels" class="fullscreen-modal submodal"></div>
+  <div id="faq-spooky" class="fullscreen-modal submodal"></div>
+  <div id="faq-8" class="fullscreen-modal submodal"></div>
+  <div id="faq-9" class="fullscreen-modal submodal"></div>
+  <div id="faq-10" class="fullscreen-modal submodal"></div>
+  <div id="faq-11" class="fullscreen-modal submodal"></div>
+
   <script>
     let currentSection = 'hub';
+    const modalStack = [];
+
+    const FAQ_DATA = {
+      'faq-1': {
+        title: '1. Sobre POLINOTIUM',
+        items: [
+          ['¿Qué es POLINOTIUM?', 'POLINOTIUM es un lugar en donde las historias pueden desarrollarse independientemente de su formato.'],
+          ['¿Por qué se llama POLINOTIUM?', 'Es una mezcla entre “Poli” (“muchos”) y “Notio” (Del latín, “conceptos”) con la terminación “IUM” muy propia del latín.'],
+          ['¿Quién está detrás de POLINOTIUM?', '¡Soy yo, Iara! Consulta la sección “Sobre mi” para más información.'],
+          ['¿Qué significa su logo?', 'Son 5 astas que simbolizan los 5 proyectos principales.'],
+          ['¿Por qué tenés tantos proyectos diferentes?', 'Simplemente me gusta así. Me sentiría encerrada con 2 o 3.'],
+          ['¿Todos los proyectos están relacionados entre sí?', 'Mmmm no.'],
+          ['¿Cuál es tu proyecto favorito?', 'Preguntar esto es lo mismo que preguntar “¿Cuál es tu hijo preferido ma?”'],
+          ['¿Cuál considerás que es tu proyecto más ambicioso?', 'Polinotium itself.'],
+          ['¿Por qué algunos proyectos están en inglés y otros en español?', '“El mayor miedo de satán” definitivamente no suena bien.'],
+          ['¿Cuál es el orden recomendado para conocer tus proyectos?', 'No hay. Sinceramente cualquiera es bueno para empezar. No necesitas verlos todos tampoco.'],
+          ['¿Dónde puedo seguir las novedades de POLINOTIUM?', 'En nuestras redes o en la sección “Avances”. Consulta la sección “Links” para más información.']
+        ]
+      },
+      'faq-2': {
+        title: '2. Sobre los proyectos',
+        items: [
+          ['¿Qué proyectos están actualmente en desarrollo?', 'Lo Que Queda De Nosotros, SGF y Michael’s House. Aunque si quiero avanzar algo en otros, lo haré. Pero no los considero inciados.'],
+          ['¿Cuáles son tus proyectos principales?', 'Todos los trato igual.'],
+          ['¿Todos los proyectos van a terminar publicándose?', 'No estés seguro de ello. Sigo con deudas.'],
+          ['¿Hay proyectos que todavía no fueron anunciados?', 'Si.'],
+          ['¿Hay proyectos que comparten personajes o universos?', 'Si.'],
+          ['¿Qué proyectos tienen planeadas secuelas?', 'Solo Lo Que Queda De Nosotros.'],
+          ['¿Por qué algunos proyectos tienen páginas propias?', 'Por que todavía no les hice a todos.'],
+          ['¿Es necesario conocer otros proyectos para entender uno en particular?', 'Nop.'],
+          ['¿Puedo participar en alguno de tus proyectos?', 'Hablame por redes y lo hablaremos.'],
+          ['¿Dónde puedo encontrar cada uno de los proyectos?', 'Si bien todavía ninguno está publicado, puedes encontrar información de ellos en sus páginas, en esta misma página, o en nuestras redes. Consulta la sección de “links” y/o “proyectos” para más información.']
+        ]
+      },
+      'faq-3': {
+        title: '3. Lo Que Queda De Nosotros',
+        note: 'Consulta la sección “proyectos” para más información de todas las preguntas de esta sección.',
+        items: [
+          ['¿De qué trata Lo Que Queda De Nosotros?', 'Avi se cambia de colegio, rompe con su novia, y empieza a ver fantasmas de colores.'],
+          ['¿Cuántos tomos tendrá la historia?', '3.'],
+          ['¿Es una novela de fantasía, misterio o ciencia ficción?', 'Es muchas cosas. Romance, ciencia ficción, mitología, LitRpg, Acción, Triller Psicológico, etc.'],
+          ['¿Quién es Avi?', 'Un adolescente random.'],
+          ['¿Qué son las formas de colores?', 'Cosas que Avi ve.'],
+          ['¿Es necesario leer todos los tomos para entender la historia?', 'Si pero no. El 1 tiene que ir atrás del 2. Solo eso.'],
+          ['¿Habrá libros complementarios?', 'Nop. Solo cosas que continúen la trama'],
+          ['¿Dónde puedo leer o conseguir el libro?', 'No salió aún.']
+        ]
+      },
+      'faq-4': {
+        title: '4. Aero Friendz',
+        note: 'Consulta la sección “proyectos” para más información de todas las preguntas de esta sección.',
+        items: [
+          ['¿De qué trata Aero Friendz?', 'Un MP3 sufre de desamor.'],
+          ['¿Qué son las proyecciones?', 'Se explica en la historia.'],
+          ['¿Por qué los personajes están basados en objetos?', 'Por simple temática.'],
+          ['¿Quién es Aove?', 'Un MP3 que sufre de desamor.'],
+          ['¿Qué relación tiene Aero Friendz con País Sin Costa?', 'Se explica en la historia.'],
+          ['¿La serie está basada en experiencias reales?', 'Si, pero están levemente alteradas para dar a entender mejor el mensaje.'],
+          ['¿Qué diferencia a Aero Friendz de otros object shows?', 'Que nada es lo que parece.'],
+          ['¿Dónde se podrá ver la serie?', 'En Youtube. Dios quiera que en más plataformas.']
+        ]
+      },
+      'faq-5': {
+        title: '5. País Sin Costa',
+        note: 'Consulta la sección “proyectos” para más información de todas las preguntas de esta sección.',
+        items: [
+          ['¿Qué es País Sin Costa?', 'Una obra musical conceptual dividida en actos.'],
+          ['¿Es un álbum, un musical o una obra conceptual?', 'Ya lo respondí arriba.'],
+          ['¿Qué significa el título?', 'Es una metáfora que se explica en las canciones.'],
+          ['¿Qué relación tiene con Aero Friendz?', 'Se explica en la serie.'],
+          ['¿Por qué está dividido en actos?', 'Para dar orden.'],
+          ['¿Se podrá escuchar de manera independiente?', 'Entendiendo la historia no.'],
+          ['¿Qué son Los Misioneros Del Día Del No?', 'Una banda.'],
+          ['¿Quiénes participan en su producción?', 'Yo, Pepe, y Bloxsamu.']
+        ]
+      },
+      'faq-6': {
+        title: "6. Satan's Greatest Fear",
+        items: [
+          ["¿De qué trata Satan's Greatest Fear?", 'Un demonio en contra de satán debe obedecerle.'],
+          ['¿Quién es Beliel?', 'Un demonio.'],
+          ['¿Qué significa que Dios haya enfermado?', 'Abres el juego y se te explica.'],
+          ['¿Cómo funciona el mundo del juego?', 'Abres el juego y se te explica.'],
+          ['¿Qué tipo de videojuego es?', 'Es como si un mundo abierto y un RPG de la family hubieran tenido un hijo.'],
+          ['¿En qué plataformas estará disponible?', 'It.chio seguro. Más cerca del lanzamiento se sabrá bien.'],
+          ['¿Será gratuito?', 'Si, aunque aceptaré donaciones.']
+        ]
+      },
+      'faq-7': {
+        title: '7. Proyectos colaborativos',
+        items: [
+          ['¿Qué significa que un proyecto sea colaborativo?', 'Que yo no lo creé, pero si aporto. 50/50.'],
+          ['¿Quiénes son GobbleTheCube y Pepe?', 'Amigos y colaboradores.'],
+          ['¿Cómo se distribuyen las responsabilidades entre colaboradores?', 'Depende el caso y las habilidades de cada uno.'],
+          ['¿Cómo se incorporan nuevos colaboradores?', 'X dice “eu Iara te parece ayudarme en x proyecto\nYo digo “va”'],
+          ['¿Qué autonomía tiene cada colaborador sobre su proyecto?', 'Total. Yo hago lo que ellos me dicen.'],
+          ['¿Qué ocurre si hay diferencias creativas entre colaboradores?', 'Decidimos que es mejor hacer dependiendo del caso.'],
+          ['¿Qué sucede si una persona abandona una colaboración?', 'Su proyecto se va con el.'],
+          ['¿Los proyectos colaborativos pertenecen también a POLINOTIUM?', 'Si, Pero menos.'],
+          ['¿Quién tiene los derechos de cada proyecto?', 'Su creador.'],
+          ['¿Cómo se reconocen las aportaciones de cada colaborador?', 'En todo caso debería ser al revés.']
+        ]
+      },
+      'faq-swwet': {
+        title: 'Sobre Swwet Cyanide',
+        items: [
+          ['¿Qué significa realmente el nombre Swwet Cyanide?', 'Mira el cómic. Lo entenderás.'],
+          ['¿Por qué se escribe «Swwet» y no «Sweet»?', 'Fue un error de tipeo y quedó.'],
+          ['¿De qué trata el cómic?', 'Dos adolescentes pareja viven situaciones a veces cotidianas.. a veces no tanto, y su relación va poniéndose interesante.']
+        ]
+      },
+      'faq-michaels': {
+        title: "Sobre Michael's House",
+        items: [
+          ["¿De qué trata Michael's House?", 'Dos hermanos adolescentes fueron abandonados y Gather, el hermano menor, debe luchar con su hermano y su trauma.'],
+          ['¿Quiénes son Michael y Gather?', 'Hermanos adolescentes abandonados por sus padres.'],
+          ['¿Qué relación tienen los protagonistas?', 'Hermanos.']
+        ]
+      },
+      'faq-spooky': {
+        title: 'Sobre Spooky Target',
+        items: [
+          ['¿De qué trata Spooky Target?', 'Un chavón abrió un mundo oscuro en su colegio y por eso se llevó a los +365 estudiantes y +20 profesores.'],
+          ['¿Qué es la Institución Carlos Gardel?', 'Un colegio público ubicado en santa fé'],
+          ['¿Qué relación tiene el proyecto con Deltarune?', 'Comparten universo. Ralsei no lo sabe.']
+        ]
+      },
+      'faq-8': {
+        title: '8. Comunidad y participación',
+        items: [
+          ['¿Puedo crear fanarts de los personajes?', 'Por favor.'],
+          ['¿Puedo hacer animaciones basadas en las historias?', 'Por favor.'],
+          ['¿Puedo crear historias alternativas (What If)?', 'Por favor.'],
+          ['¿Puedo compartir teorías sobre los proyectos?', 'Por favor.'],
+          ['¿Puedo proponer ideas para futuros proyectos?', 'POR FAVOR.'],
+          ['¿Cómo puedo colaborar con POLINOTIUM?', 'hablame al md y hablamos.'],
+          ['¿Cómo puedo enviar sugerencias?', 'Hacelo de cualquier manera en la que me pueda enterar. Por Gmail, MD, o haciendo un vídeo (arroba me)'],
+          ['¿Cómo se reciben y consideran las críticas?', 'Mientras no sean destructivos, muy bien.'],
+          ['¿Puedo participar en decisiones creativas?', 'Mientras sea con respeto, ¡Puedes proponer ideas!'],
+          ['¿Cómo puedo comunicarme con POLINOTIUM?', 'Mediante el Gmail o redes sociales.']
+        ]
+      },
+      'faq-9': {
+        title: '9. Publicación y distribución',
+        items: [
+          ['¿Nuestros proyectos serán gratuitos?', '¡Si!, excepto Lo Que Queda De Nosotros.'],
+          ['¿Dónde se podrán conseguir?', 'No sabemos todavía. Más cerca de su lanzamiento se sabrá.'],
+          ['¿Tenemos pensado publicar versiones traducidas?', 'Vamos a ver si el proyecto va también en la comunidad inglesa y capaz si.'],
+          ['¿Es necesario registrarse para acceder a nuestras obras?', 'Depende la obra.'],
+          ['¿Qué plataformas utilizamos para publicar?', 'Todavía no llegamos a ese proceso.'],
+          ['¿Cómo puedo enterarme de los próximos lanzamientos?', 'En la sección “avances” en esta web, o en nuestras redes.']
+        ]
+      },
+      'faq-10': {
+        title: '10. Contenido de las obras',
+        items: [
+          ['¿Qué temas pueden aparecer en nuestras obras?', 'Cosas como depresión, disociación, pensamiento o ideal suicida, abandono, psicólogia.. y varias cosas más.'],
+          ['¿Cómo abordamos temas psicológicos?', 'Con psicología.\nNo, osea, es que, ¿Cómo respondo a eso?\nTratamos de que se mantenga lo más realista que se puede.'],
+          ['¿Utilizamos experiencias reales como inspiración?', 'Si.'],
+          ['¿Cómo diferenciamos ficción de representación de situaciones reales?', 'Simplemente diferenciando. las cosas que pasaron en mi vida sirven de inspiración. no estoy contando los hechos exactamente ni señalando a nadie.'],
+          ['¿Incluimos advertencias de contenido cuando corresponde?', 'Si.'],
+          ['¿Qué responsabilidad consideramos que tenemos frente a nuestro público?', 'Creemos que nuestro público objetivo (13 - 17) es capaz de comprender y entender bien los problemas tratados en los proyectos, y que no deberíamos ser específicamente nosotros quienes lo muestran por primera vez, puesto que nuestras historias están hechas para tratar temas que el espectador ya conoce y entiende.']
+        ]
+      },
+      'faq-11': {
+        title: '11. Futuro de POLINOTIUM',
+        items: [
+          ['¿Qué pasará cuando todos los proyectos actuales terminen?', 'Quizá digamos “Eso es todo amigos” y después volvamos. como cierto televisor de SMG4.'],
+          ['¿POLINOTIUM seguirá existiendo en el futuro?', 'cercano, si.'],
+          ['¿Tenés pensado dedicarte profesionalmente al arte?', 'Al arte de la musica.'],
+          ['¿Vas a seguir experimentando con distintos formatos artísticos?', 'Tras polinotium, me quedaré con 2 o 3.'],
+          ['¿Hay proyectos que todavía no tienen fecha de lanzamiento?', 'ninguno la tiene.'],
+          ['¿Qué proyectos podrían desarrollarse en el futuro?', 'todos los proyectos se publicarán, por lo menos, antes de 2030 - 31.']
+        ]
+      }
+    };
+
+    function renderFaqSubmodals() {
+      Object.entries(FAQ_DATA).forEach(([id, data]) => {
+        const container = document.getElementById(id);
+        if (!container) return;
+
+        const noteHtml = data.note ? `<p class="modal-note">${data.note}</p>` : '';
+        const itemsHtml = data.items.map(([q, a]) => `
+          <div class="faq-item">
+            <button class="faq-question-btn" onclick="toggleFaqItem(this)">${q}</button>
+            <div class="faq-answer">${a.replace(/\n/g, '<br>')}</div>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="modal-content">
+            <img src="faq-icono.png" alt="Ícono FAQ" class="section-img">
+            <h2 class="section-title">${data.title}</h2>
+            ${noteHtml}
+            <div class="faq-list">${itemsHtml}</div>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Volver a FAQ</button>
+          </div>
+        `;
+      });
+    }
+
+    function toggleFaqItem(btn) {
+      const item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    }
 
     function navigateTo(sectionId) {
       if (sectionId === currentSection) {
@@ -809,27 +1230,27 @@
 
     function openInfoModal(modalId) {
       const modal = document.getElementById(modalId);
-      if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
+      if (!modal) return;
+      modal.classList.add('active');
+      modal.scrollTop = 0;
+      modalStack.push(modalId);
+      document.body.style.overflow = 'hidden';
     }
 
-    function closeInfoModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (modal) {
-        modal.classList.remove('active');
+    function closeCurrentModal() {
+      const lastId = modalStack.pop();
+      if (lastId) {
+        const modal = document.getElementById(lastId);
+        if (modal) modal.classList.remove('active');
+      }
+      if (modalStack.length === 0) {
         document.body.style.overflow = '';
       }
     }
 
-    // Permite cerrar cualquier cartel abierto apretando Escape
     document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') {
-        document.querySelectorAll('.fullscreen-modal.active').forEach(modal => {
-          modal.classList.remove('active');
-        });
-        document.body.style.overflow = '';
+      if (event.key === 'Escape' && modalStack.length > 0) {
+        closeCurrentModal();
       }
     });
 
@@ -844,7 +1265,7 @@
     function copyEmailToClipboard(emailText) {
       navigator.clipboard.writeText(emailText).then(() => {
         showBlackToast("Gmail copiado al portapapeles");
-      }).catch(err => {
+      }).catch(() => {
         const textArea = document.createElement("textarea");
         textArea.value = emailText;
         document.body.appendChild(textArea);
@@ -875,10 +1296,7 @@
       toast.className = 'toast-red';
       toast.innerText = message;
       container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.remove();
-      }, 3200);
+      setTimeout(() => toast.remove(), 3200);
     }
 
     function showBlackToast(message) {
@@ -887,11 +1305,10 @@
       toast.className = 'toast-black';
       toast.innerText = message;
       container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.remove();
-      }, 3000);
+      setTimeout(() => toast.remove(), 3000);
     }
+
+    renderFaqSubmodals();
   </script>
 </body>
 </html>
